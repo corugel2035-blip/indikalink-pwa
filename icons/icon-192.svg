@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="44" fill="#070911"/>
+  <circle cx="48" cy="40" r="58" fill="#39ff88" opacity=".28"/>
+  <circle cx="154" cy="54" r="58" fill="#57b8ff" opacity=".24"/>
+  <rect x="36" y="36" width="120" height="120" rx="34" fill="#111522" stroke="rgba(255,255,255,.16)"/>
+  <text x="96" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="900" fill="#39ff88">IL</text>
+</svg>

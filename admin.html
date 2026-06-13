@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Admin - IndikaLink</title>
+  <meta name="theme-color" content="#070911" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="app-shell admin-shell">
+    <header class="app-top">
+      <a class="brand" href="/">
+        <span class="brand-mark">IL</span>
+        <strong>Admin</strong>
+      </a>
+      <button id="admin-logout" class="icon-button hidden" type="button">Sair</button>
+    </header>
+
+    <section id="admin-login" class="panel form-panel">
+      <div class="section-title">
+        <span>Acesso admin</span>
+        <b>Ops</b>
+      </div>
+      <p class="muted-text">Informe seu segredo administrativo para ver eventos, pagamentos e saques.</p>
+      <label for="admin-secret">ADMIN_SECRET</label>
+      <input id="admin-secret" type="password" placeholder="Seu segredo" />
+      <button id="admin-login-btn" class="primary-button" type="button">Entrar</button>
+    </section>
+
+    <section id="admin-dashboard" class="hidden">
+      <section class="admin-hero">
+        <p>Operacao</p>
+        <h1 id="admin-today">Ao vivo</h1>
+      </section>
+
+      <section class="stats-grid">
+        <article><span>Membros</span><strong id="admin-members">0</strong></article>
+        <article><span>Pagos</span><strong id="admin-paid">0</strong></article>
+        <article><span>Saques</span><strong id="admin-withdrawals">0</strong></article>
+      </section>
+
+      <section class="admin-actions">
+        <button data-tab="events" class="active" type="button">Eventos</button>
+        <button data-tab="withdrawals" type="button">Saques</button>
+        <button data-tab="members" type="button">Membros</button>
+      </section>
+
+      <section class="panel admin-list-panel">
+        <div class="section-title">
+          <span id="admin-list-title">Eventos recentes</span>
+          <b id="admin-refresh">Atualizar</b>
+        </div>
+        <div id="admin-list" class="admin-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

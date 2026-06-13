@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Meu painel - IndikaLink</title>
+  <meta name="theme-color" content="#070911" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main id="login-gate" class="app-shell login-shell hidden">
+    <header class="app-top">
+      <a class="brand" href="/">
+        <span class="brand-mark">IL</span>
+        <strong>IndikaLink</strong>
+      </a>
+    </header>
+
+    <section class="panel form-panel">
+      <div class="section-title">
+        <span>Acessar painel</span>
+        <b>Login</b>
+      </div>
+      <p class="muted-text">Use o e-mail da compra e o codigo salvo apos a confirmacao.</p>
+
+      <label for="login-email">E-mail</label>
+      <input id="login-email" type="email" placeholder="voce@email.com" />
+
+      <label for="login-token">Codigo de acesso</label>
+      <input id="login-token" placeholder="Codigo de acesso" />
+
+      <button id="login-btn" class="primary-button" type="button">Entrar</button>
+    </section>
+  </main>
+
+  <main id="dashboard" class="app-shell dashboard-shell hidden">
+    <header class="app-top">
+      <a class="brand" href="/">
+        <span class="brand-mark">IL</span>
+        <strong>IndikaLink</strong>
+      </a>
+      <button id="logout-btn" class="icon-button" type="button">Sair</button>
+    </header>
+
+    <section class="welcome-block">
+      <p>Ola, <span id="first-name">membro</span></p>
+      <h1>Seu painel esta ativo.</h1>
+    </section>
+
+    <section class="stats-grid">
+      <article><span>Indicacoes</span><strong id="stat-total">0</strong></article>
+      <article><span>Confirmadas</span><strong id="stat-paid">0</strong></article>
+      <article><span>Saldo</span><strong id="stat-balance">R$ 0</strong></article>
+    </section>
+
+    <section class="panel link-panel">
+      <span>Seu convite</span>
+      <div class="code-line">
+        <small>Codigo</small>
+        <strong id="ref-code">---</strong>
+      </div>
+      <input id="ref-link" readonly value="Carregando..." />
+      <div class="action-row">
+        <button id="copy-link" class="primary-button" type="button">Copiar link</button>
+        <button id="share-link" class="ghost-button" type="button">Compartilhar</button>
+      </div>
+    </section>
+
+    <section class="panel withdraw-panel">
+      <div class="section-title">
+        <span>Saque</span>
+        <b id="withdraw-progress-text">0/10</b>
+      </div>
+      <div class="progress-track"><i id="withdraw-progress-bar" style="width:0%"></i></div>
+      <p id="withdraw-rule-message">Saque bloqueado.</p>
+
+      <div id="withdraw-fields" class="withdraw-fields">
+        <label for="pix-type">Tipo da chave</label>
+        <select id="pix-type">
+          <option value="CPF">CPF</option>
+          <option value="EMAIL">E-mail</option>
+          <option value="PHONE">Telefone</option>
+          <option value="EVP">Chave aleatoria</option>
+        </select>
+
+        <label for="pix-key">Chave Pix</label>
+        <input id="pix-key" placeholder="Digite sua chave Pix" />
+      </div>
+
+      <button id="withdraw-btn" class="primary-button" type="button">Solicitar saque</button>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-title">
+        <span>Historico</span>
+        <b>Live</b>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="muted-text">Nenhuma indicacao encontrada.</p>
+      </div>
+    </section>
+
+    <nav class="bottom-tabs">
+      <a href="#dashboard">Inicio</a>
+      <a href="#history-list">Historico</a>
+      <a href="#withdraw-btn">Saque</a>
+    </nav>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

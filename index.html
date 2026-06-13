@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>IndikaLink</title>
+  <meta name="description" content="Acesso mobile com convite, painel e recompensas por indicacao." />
+  <meta name="theme-color" content="#070911" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="app-shell hero-shell">
+    <header class="app-top">
+      <a class="brand" href="/">
+        <span class="brand-mark">IL</span>
+        <strong data-config="appName">IndikaLink</strong>
+      </a>
+      <a class="mini-link" href="/dashboard.html">Entrar</a>
+    </header>
+
+    <section class="hero-copy">
+      <p class="eyebrow">Acesso por convite</p>
+      <h1>Ative seu acesso e compartilhe seu link.</h1>
+      <p>Uma experiencia mobile para acompanhar indicacoes, recompensas e solicitacoes em um painel simples.</p>
+    </section>
+
+    <section class="ticket-card">
+      <div>
+        <span>Acesso</span>
+        <strong id="ticket-price">R$ 20</strong>
+      </div>
+      <button class="pill-button" type="button" data-scroll="#signup-card">Ativar agora</button>
+    </section>
+
+    <section id="signup-card" class="panel form-panel">
+      <div class="section-title">
+        <span>Cadastro</span>
+        <b>01</b>
+      </div>
+
+      <div id="ref-box" class="invite-pill hidden">
+        Convite aplicado: <strong id="ref-code-label"></strong>
+      </div>
+
+      <form id="signup-form" novalidate>
+        <label for="name">Nome completo</label>
+        <input id="name" name="name" autocomplete="name" placeholder="Seu nome" required />
+
+        <label for="phone">WhatsApp</label>
+        <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required />
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required />
+
+        <label for="document">CPF</label>
+        <input id="document" name="document" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required />
+
+        <label for="invite-code">Codigo de convite</label>
+        <input id="invite-code" name="invite-code" autocomplete="off" placeholder="Ex: A7K9Q2" />
+
+        <button id="submit-btn" class="primary-button" type="submit">Continuar para pagamento</button>
+      </form>
+    </section>
+
+    <section class="rules-panel">
+      <h2>Como funciona</h2>
+      <article><b>1</b><span>Crie seu acesso usando e-mail e, se tiver, um codigo de convite.</span></article>
+      <article><b>2</b><span>Confirme o pagamento para liberar seu painel e seu codigo proprio.</span></article>
+      <article><b>3</b><span>Acompanhe indicacoes confirmadas, saldo e solicitacoes pelo app.</span></article>
+    </section>
+  </main>
+
+  <div id="payment-modal" class="modal" role="dialog" aria-modal="true">
+    <section class="modal-card">
+      <div class="section-title">
+        <span>Pagamento Pix</span>
+        <b>02</b>
+      </div>
+      <div class="pay-amount">
+        <span>Total</span>
+        <strong id="modal-amount">R$ 20,00</strong>
+        <p id="payment-status-text">Aguardando pagamento...</p>
+      </div>
+      <div id="qr" class="qr-grid">PIX</div>
+      <div id="pix-code" class="copy-box">Codigo Pix sera exibido aqui.</div>
+      <button id="copy-pix" class="primary-button" type="button">Copiar codigo Pix</button>
+      <button id="close-modal" class="ghost-button" type="button">Voltar</button>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
