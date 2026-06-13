@@ -6,7 +6,8 @@ Versao mobile/PWA do sistema de acesso, convite, recompensas e solicitacao de sa
 
 - Interface mobile dark com nome IndikaLink.
 - Instalavel como PWA.
-- Cadastro com e-mail, CPF, WhatsApp e codigo de convite manual.
+- Cadastro inicial com e-mail e codigo de convite manual.
+- Perfil complementar apos pagamento com nome/apelido e WhatsApp opcional.
 - Captura automatica de `?ref=CODIGO`.
 - Pagamento Pix mock/manual/gateway.
 - Painel do usuario com codigo, link, saldo, historico e saque.

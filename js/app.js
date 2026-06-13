@@ -26,8 +26,6 @@ function init() {
     document.getElementById('ref-box').classList.remove('hidden');
   }
 
-  document.getElementById('phone').addEventListener('input', maskPhone);
-  document.getElementById('document').addEventListener('input', maskCPF);
   inviteInput.addEventListener('input', () => { inviteInput.value = cleanInvite(inviteInput.value); });
 
   form.addEventListener('submit', submitSignup);
@@ -51,10 +49,7 @@ async function submitSignup(event) {
   event.preventDefault();
 
   const payload = {
-    name: document.getElementById('name').value.trim(),
-    phone: document.getElementById('phone').value.trim(),
     email: document.getElementById('email').value.trim().toLowerCase(),
-    document: document.getElementById('document').value.replace(/\D/g, ''),
     ref: cleanInvite(inviteInput.value)
   };
 
@@ -84,15 +79,12 @@ async function submitSignup(event) {
     showToast(error.message || 'Erro ao gerar Pix.', true);
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Continuar para pagamento';
+    submitBtn.textContent = 'Continuar';
   }
 }
 
 function validatePayload(payload) {
-  if (payload.name.length < 3) return { ok: false, message: 'Informe seu nome completo.' };
-  if (payload.phone.replace(/\D/g, '').length < 10) return { ok: false, message: 'Informe um WhatsApp valido.' };
   if (!/^\S+@\S+\.\S+$/.test(payload.email)) return { ok: false, message: 'Informe um e-mail valido.' };
-  if (payload.document.length !== 11) return { ok: false, message: 'Informe um CPF com 11 digitos.' };
   return { ok: true };
 }
 
@@ -135,21 +127,6 @@ async function copyPix() {
 function closeModal() {
   modal.classList.remove('open');
   if (pollTimer) clearInterval(pollTimer);
-}
-
-function maskPhone(event) {
-  let v = event.target.value.replace(/\D/g, '').slice(0, 11);
-  if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
-  else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
-  event.target.value = v;
-}
-
-function maskCPF(event) {
-  let v = event.target.value.replace(/\D/g, '').slice(0, 11);
-  if (v.length > 9) v = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6, 9)}-${v.slice(9)}`;
-  else if (v.length > 6) v = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6)}`;
-  else if (v.length > 3) v = `${v.slice(0, 3)}.${v.slice(3)}`;
-  event.target.value = v;
 }
 
 function cleanInvite(value) {

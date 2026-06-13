@@ -26,6 +26,7 @@ module.exports = async function handler(req, res) {
       member: {
         name: member.name,
         email: member.email,
+        phone: member.phone,
         plan: member.plan,
         status: member.status,
         ref_code: member.ref_code,

@@ -18,23 +18,21 @@ module.exports = async function handler(req, res) {
 
   try {
     const body = await readBody(req);
-    const name = String(body.name || '').trim();
-    const phone = String(body.phone || '').trim();
     const email = normalizeEmail(body.email);
+    const name = String(body.name || '').trim() || email.split('@')[0] || 'Membro';
+    const phone = String(body.phone || '').trim();
     const document = cleanDigits(body.document);
     const referredByCode = String(body.ref || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32) || null;
-
-    if (name.length < 3) return json(res, 400, { error: 'Informe o nome completo.' });
     if (!/^\S+@\S+\.\S+$/.test(email)) return json(res, 400, { error: 'Informe um e-mail válido.' });
-    if (cleanDigits(phone).length < 10) return json(res, 400, { error: 'Informe um WhatsApp válido.' });
-    if (document.length !== 11) return json(res, 400, { error: 'Informe um CPF com 11 dígitos.' });
+    if (phone && cleanDigits(phone).length < 10) return json(res, 400, { error: 'Informe um WhatsApp valido ou deixe em branco.' });
+    if (document && document.length !== 11) return json(res, 400, { error: 'Informe um CPF com 11 digitos ou deixe em branco.' });
 
     const amount = moneyEnv('TICKET_AMOUNT', 20);
     const commissionAmount = moneyEnv('COMMISSION_AMOUNT', 10);
     const panelToken = randomToken(24);
     const tokenHash = hashToken(panelToken);
-    const documentHash = hashDocument(document);
-    const documentLast4 = document.slice(-4);
+    const documentHash = document ? hashDocument(document) : null;
+    const documentLast4 = document ? document.slice(-4) : null;
 
     const existing = await supabase(`members?email=eq.${encodeURIComponent(email)}&limit=1`);
     let member = Array.isArray(existing) ? existing[0] : null;

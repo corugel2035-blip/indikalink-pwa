@@ -47,6 +47,8 @@ document.getElementById('share-link').addEventListener('click', () => {
 });
 
 document.getElementById('withdraw-btn').addEventListener('click', requestWithdraw);
+document.getElementById('save-profile-btn').addEventListener('click', saveProfile);
+document.getElementById('profile-phone').addEventListener('input', maskPhone);
 
 async function loadDashboard() {
   try {
@@ -77,6 +79,7 @@ function render(data) {
   document.getElementById('stat-paid').textContent = data.stats.paidReferrals;
   document.getElementById('stat-balance').textContent = formatMoney(member.balance || 0).replace(',00', '');
   document.getElementById('ref-code').textContent = member.ref_code;
+  renderProfilePrompt(member);
 
   const minPaid = Number(data.stats.minPaidReferrals || MIN_PAID_REFERRALS_DEFAULT);
   const paidRefs = Number(data.stats.paidReferrals || 0);
@@ -96,6 +99,17 @@ function render(data) {
 
   document.getElementById('ref-link').value = `${location.origin}/?ref=${member.ref_code}`;
   renderHistory(refs, data.stats.commissionAmount);
+}
+
+function renderProfilePrompt(member) {
+  const panel = document.getElementById('profile-panel');
+  const nameInput = document.getElementById('profile-name');
+  const phoneInput = document.getElementById('profile-phone');
+  const looksTemporary = !member.name || member.name === member.email?.split('@')[0] || member.name.toLowerCase() === 'membro';
+
+  nameInput.value = looksTemporary ? '' : member.name;
+  phoneInput.value = member.phone || '';
+  panel.classList.toggle('hidden', !looksTemporary && Boolean(member.phone));
 }
 
 function renderHistory(refs, commissionAmount) {
@@ -152,6 +166,44 @@ async function requestWithdraw() {
     btn.disabled = false;
     btn.textContent = 'Solicitar saque';
   }
+}
+
+async function saveProfile() {
+  const name = document.getElementById('profile-name').value.trim();
+  const phone = document.getElementById('profile-phone').value.trim();
+  if (name && name.length < 2) return showToast('Informe um nome valido.', true);
+  if (phone && phone.replace(/\D/g, '').length < 10) return showToast('Informe um WhatsApp valido ou deixe em branco.', true);
+
+  const btn = document.getElementById('save-profile-btn');
+  btn.disabled = true;
+  btn.textContent = 'Salvando...';
+
+  try {
+    const res = await fetch('/api/profile', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.token}`
+      },
+      body: JSON.stringify({ email: session.email, name, phone })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Nao foi possivel salvar perfil.');
+    showToast('Perfil salvo.');
+    await loadDashboard();
+  } catch (error) {
+    showToast(error.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Salvar perfil';
+  }
+}
+
+function maskPhone(event) {
+  let v = event.target.value.replace(/\D/g, '').slice(0, 11);
+  if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+  else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+  event.target.value = v;
 }
 
 function formatMoney(value) {

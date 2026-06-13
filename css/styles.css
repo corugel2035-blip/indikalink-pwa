@@ -105,8 +105,21 @@ button {
   font-weight: 850;
 }
 
-.hero-copy {
-  margin-top: 58px;
+.hero-copy { margin-top: 58px; }
+
+.hero-compact {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 40px 8px 24px;
+  text-align: center;
+}
+
+.brand-mark.large {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  font-size: 1.25rem;
 }
 
 .eyebrow {
@@ -218,6 +231,7 @@ h2 {
 
 .form-panel,
 .rules-panel,
+.pix-rules,
 .link-panel,
 .withdraw-panel,
 .history-panel,
@@ -297,14 +311,16 @@ select option {
   margin-bottom: 34px;
 }
 
-.rules-panel article {
+.rules-panel article,
+.pix-rules article {
   display: grid;
   grid-template-columns: 34px 1fr;
   gap: 12px;
   align-items: start;
 }
 
-.rules-panel b {
+.rules-panel b,
+.pix-rules b {
   display: grid;
   place-items: center;
   width: 28px;
@@ -313,6 +329,25 @@ select option {
   color: #07100b;
   background: var(--green);
   font-size: .82rem;
+}
+
+.pix-rules {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .045);
+}
+
+.pix-rules h2 {
+  font-size: 1.05rem;
+}
+
+.pix-rules span {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.35;
 }
 
 .modal {
